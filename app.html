@@ -1,0 +1,687 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>OpenDoor – a little company can make a big difference</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --page:#F7F5F0; --bg:#FFFFFF; --ink:#1F2A37; --muted:#4A5563; --line:#E5E1D8;
+  --blue:#0F5F5C; --blue-ink:#FFFFFF; --blue-soft:#E3EFEC;
+  --sun:#F4A261; --sun-ink:#3A1E05; --sun-soft:#FDF0E5;
+  --coral:#E9A27C; --coral-ink:#7A3413; --coral-soft:#FBECE3;
+  --teal:#3E8E7E; --teal-ink:#1F5C50; --teal-soft:#E2EFEA;
+  --pink:#9C8BC9; --pink-ink:#4A3C80; --pink-soft:#EEEAF7;
+  --leaf:#1F5C50; --leaf-soft:#E2EFEA;
+  --alert:#B42318; --alert-soft:#FEF3F2;
+  --body:"Atkinson Hyperlegible","Segoe UI",system-ui,sans-serif;
+  --round:"Nunito","Atkinson Hyperlegible",system-ui,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html,body{margin:0;color:var(--ink);font-family:var(--body);font-size:20px;line-height:1.55}
+body{background:var(--page);padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+button,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:4px solid var(--sun);outline-offset:3px}
+.app{max-width:620px;margin:0 auto;padding:16px 20px 48px;min-height:100vh;display:flex;flex-direction:column;gap:22px}
+h1,h2,h3{font-family:var(--round);margin:0;line-height:1.12;color:var(--ink)}
+h1{font-size:38px;font-weight:800}
+h2{font-size:27px;font-weight:800}
+h3{font-size:23px;font-weight:800}
+p{margin:0}
+.muted{color:var(--muted)}
+.stack{display:flex;flex-direction:column;gap:16px}
+.row{display:flex;gap:12px;flex-wrap:wrap}
+svg.i{width:26px;height:26px;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font-family:var(--round);font-weight:800;font-size:26px;color:var(--ink)}
+.logo .dots{display:flex}
+.logo .dots span{width:18px;height:18px;border-radius:50%;border:3px solid var(--page);margin-left:-6px}
+.logo .dots span:first-child{margin-left:0;background:var(--sun)}
+.logo .dots span:nth-child(2){background:var(--teal)}
+.logo .dots span:nth-child(3){background:var(--pink)}
+.switch{display:flex;background:var(--bg);border:2px solid var(--line);border-radius:999px;padding:4px}
+.switch button{border:0;background:transparent;padding:6px 16px;border-radius:999px;cursor:pointer;font-size:16px;font-weight:700;color:var(--muted);min-height:44px}
+.switch button[aria-pressed="true"]{background:var(--ink);color:#fff}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:64px;padding:0 28px;border-radius:999px;border:0;cursor:pointer;font-family:var(--round);font-weight:800;font-size:21px;text-decoration:none;text-align:center;transition:transform .12s}
+.btn:active{transform:scale(.98)}
+.btn-blue{background:var(--blue);color:#fff}
+.btn-sun{background:var(--sun);color:var(--sun-ink)}
+.btn-coral{background:var(--sun-soft);color:var(--sun-ink);border:2px solid var(--sun)}
+.btn-line{background:var(--bg);color:var(--blue);border:2px solid var(--blue)}
+.btn-quiet{background:transparent;color:var(--muted);border:2px dashed var(--line);font-size:16px;min-height:48px;box-shadow:none}
+.btn-wide{width:100%}
+.btn:disabled{opacity:.45;cursor:default}
+.icon-btn{min-width:64px;padding:0}
+
+.progress{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.progress li{display:flex;flex-direction:column;gap:6px;font-size:15px;color:var(--muted);font-weight:700}
+.progress li::before{content:"";height:8px;border-radius:4px;background:var(--line)}
+.progress li.done::before{background:var(--teal)}
+.progress li.now::before{background:var(--blue)}
+.progress li.now{color:var(--ink)}
+
+/* Welcome */
+.intro{position:relative;overflow:hidden;display:flex;flex-direction:column;gap:14px;padding:48px 28px 190px;border-radius:28px;background:#DCE9E2;color:var(--ink)}
+.intro > *{position:relative;z-index:1}
+.intro h1{font-size:44px;max-width:13ch;color:#123B38}
+.intro p{font-size:21px;color:#2E4A45;max-width:30ch}
+.intro .scene{position:absolute;z-index:0;left:0;right:0;bottom:0;width:100%;height:200px}
+.cta{position:relative;z-index:2}
+.cta .btn{width:100%;font-size:23px;min-height:70px}
+.preview{background:var(--bg);border-radius:26px;overflow:hidden;box-shadow:0 2px 0 var(--line)}
+.preview h3{font-size:21px;padding:18px 20px 8px}
+.prow{display:flex;gap:14px;align-items:center;padding:12px 20px}
+.prow:last-child{padding-bottom:20px}
+.prow .badge{width:52px;height:52px;border-radius:16px}
+.prow b{display:block}
+.prow span.muted{font-size:17px}
+.promises{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.promises div{border-radius:20px;padding:14px 10px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;font-weight:700;font-size:16px;line-height:1.25}
+.promises div:nth-child(1){background:var(--sun-soft);color:var(--sun-ink)}
+.promises div:nth-child(2){background:var(--teal-soft);color:var(--teal-ink)}
+.promises div:nth-child(3){background:var(--pink-soft);color:var(--pink-ink)}
+.promises svg.i{width:30px;height:30px}
+
+/* Chat */
+.chat{display:flex;flex-direction:column;gap:14px}
+.msg{display:flex;gap:10px;align-items:flex-end;max-width:92%}
+.msg.ai{align-self:flex-start}
+.msg.me{align-self:flex-end;flex-direction:row-reverse}
+.avatar{width:40px;height:40px;border-radius:50%;background:var(--sun);flex-shrink:0;border:3px solid #fff}
+.bubble{padding:16px 20px;border-radius:24px;white-space:pre-wrap;font-size:21px}
+.msg.ai .bubble{background:var(--bg);border:2px solid var(--line);border-bottom-left-radius:8px}
+.msg.me .bubble{background:var(--blue);color:#fff;border-bottom-right-radius:8px}
+.typing{color:var(--muted);font-style:italic;padding-left:50px}
+.composer{position:sticky;bottom:0;background:var(--page);padding:14px 0 calc(10px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:12px}
+.composer form{display:flex;gap:8px;align-items:stretch}
+.composer textarea{flex:1;min-height:64px;max-height:160px;resize:vertical;border:3px solid var(--line);border-radius:24px;padding:16px 18px;background:var(--bg);font-size:21px}
+.composer textarea:focus{border-color:var(--blue);outline:none}
+.listening{background:var(--coral)!important;color:#2A0A00!important;border-color:var(--coral)!important}
+
+/* Matches */
+.summary{background:var(--teal-soft);border-radius:26px;padding:20px 22px;display:flex;flex-direction:column;gap:10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:var(--bg);color:var(--ink);border-radius:999px;padding:6px 14px;font-weight:700;font-size:17px;border:2px solid var(--line)}
+.match{background:var(--bg);border-radius:28px;padding:0 0 22px;display:flex;flex-direction:column;gap:14px;overflow:hidden;box-shadow:0 2px 0 var(--line)}
+.match > *:not(.band){margin:0 22px}
+.match .band{height:8px}
+.match .btn-wide{width:auto}
+.match.t0 .band{background:var(--sun)} .match.t1 .band{background:var(--teal)} .match.t2 .band{background:var(--pink)}
+.match.t0 .badge{background:var(--coral-soft);color:var(--coral-ink)}
+.match.t1 .badge{background:var(--teal-soft);color:var(--teal-ink)}
+.match.t2 .badge{background:var(--pink-soft);color:var(--pink-ink)}
+.match .top{display:flex;gap:14px;align-items:center}
+.badge{width:60px;height:60px;border-radius:18px;background:var(--blue-soft);display:flex;align-items:center;justify-content:center;color:var(--blue);flex-shrink:0}
+.badge svg.i{width:32px;height:32px}
+.prow:nth-child(2) .badge{background:var(--coral-soft);color:var(--coral-ink)}
+.prow:nth-child(3) .badge{background:var(--teal-soft);color:var(--teal-ink)}
+.prow:nth-child(4) .badge{background:var(--pink-soft);color:var(--pink-ink)}
+.facts{display:flex;flex-direction:column;gap:6px;font-size:18px}
+.facts div{display:flex;gap:10px;align-items:flex-start}
+.facts svg.i{width:22px;height:22px;margin-top:4px;color:var(--muted)}
+.best{align-self:flex-start;background:var(--sun-soft);color:var(--sun-ink);border-radius:999px;padding:4px 14px;font-size:16px;font-weight:700}
+
+/* Ticket */
+.ticket{background:var(--sun-soft);color:var(--sun-ink);border:2px solid var(--sun);border-radius:28px;padding:26px;display:flex;flex-direction:column;gap:8px;position:relative;overflow:hidden}
+.ticket .bunting{position:absolute;left:0;top:0;width:100%;height:40px}
+.ticket::before,.ticket::after{content:"";position:absolute;width:34px;height:34px;border-radius:50%;background:var(--page);top:60%}
+.ticket::before{left:-17px}.ticket::after{right:-17px}
+.ticket .label{font-weight:700;font-size:18px}
+.ticket h2{font-size:30px;font-weight:800;color:var(--sun-ink)}
+.ticket .when{font-size:23px;font-weight:600;font-family:var(--round)}
+.ticket .tear{border-top:3px dashed rgba(42,28,0,.35);margin:12px 0 6px}
+.ticket .facts svg.i{color:var(--sun-ink)}
+.card{background:var(--bg);border-radius:26px;padding:24px;display:flex;flex-direction:column;gap:14px;box-shadow:0 2px 0 var(--line)}
+.card.lilac{background:var(--blue-soft);box-shadow:none}
+.card.leaf{background:var(--teal-soft);box-shadow:none}
+.steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:16px;counter-reset:s}
+.steps li{display:grid;grid-template-columns:44px 1fr;gap:14px;counter-increment:s}
+.steps li::before{content:counter(s);width:44px;height:44px;border-radius:50%;background:var(--blue-soft);color:var(--blue);display:flex;align-items:center;justify-content:center;font-weight:800;font-family:var(--round);font-size:21px}
+.say{font-family:var(--round);font-weight:700;font-size:24px;line-height:1.35}
+.quote{background:var(--bg);border-radius:20px;padding:16px 20px}
+.toast{background:var(--teal-soft);color:var(--teal-ink);border-radius:20px;padding:14px 18px;font-weight:700;display:flex;gap:10px;align-items:center}
+
+.faces{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.faces button{min-height:100px;border-radius:22px;border:3px solid var(--line);background:var(--bg);cursor:pointer;font-size:15px;font-weight:700;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:8px 4px;line-height:1.2}
+.faces button[aria-pressed="true"]{border-color:var(--blue);background:var(--blue-soft)}
+.faces svg{width:46px;height:46px}
+textarea.note{border:3px solid var(--line);border-radius:22px;padding:16px;background:var(--bg);font-size:20px}
+
+.alert{background:var(--alert-soft);color:var(--alert);border:2px solid #FECDCA;border-radius:20px;padding:16px 18px;font-weight:700}
+.err{color:var(--alert);font-weight:700}
+.loading{display:flex;flex-direction:column;gap:18px;align-items:center;text-align:center;padding:60px 10px}
+.loading .sun{display:block;width:72px;height:72px;border-radius:50%;background:var(--sun-soft);border:3px solid var(--sun)}
+.loading .sun span{display:none}
+@media (prefers-reduced-motion:no-preference){
+  .loading .sun{animation:breathe 3s ease-in-out infinite}
+  @keyframes breathe{50%{transform:scale(.8)}}
+  .ticket{animation:pop .45s ease-out}
+  @keyframes pop{from{opacity:0}to{opacity:1}}
+}
+
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.stat{border-radius:22px;padding:16px;font-weight:700;font-size:17px;line-height:1.3}
+.stat b{display:block;font-family:var(--round);font-size:38px;font-weight:800}
+.stat.a{background:var(--blue-soft)} .stat.b{background:var(--teal-soft);color:var(--teal-ink)} .stat.c{background:var(--coral-soft);color:var(--coral-ink)}
+.tablewrap{overflow-x:auto;border-radius:22px;background:var(--bg);box-shadow:0 2px 0 var(--line)}
+table{border-collapse:collapse;width:100%;font-size:17px;min-width:520px}
+th,td{text-align:left;padding:14px 16px;border-bottom:2px solid var(--line);vertical-align:top}
+th{font-size:15px;color:var(--muted)}
+tr:last-child td{border-bottom:0}
+tr.live td{background:var(--sun-soft)}
+.pill{display:inline-block;padding:4px 12px;border-radius:999px;font-size:15px;font-weight:700}
+.pill.ok{background:var(--teal-soft);color:var(--teal-ink)}
+.pill.warn{background:var(--alert-soft);color:var(--alert)}
+.pill.wait{background:var(--blue-soft);color:var(--blue)}
+@media (max-width:420px){ h1{font-size:30px} .intro h1{font-size:38px} .promises{grid-template-columns:1fr} }
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <div class="logo"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span>OpenDoor</div>
+    <div class="switch" role="group" aria-label="Choose view">
+      <button id="tab-person" aria-pressed="true">Doris</button>
+      <button id="tab-worker" aria-pressed="false">Link worker</button>
+    </div>
+  </header>
+  <main id="view"></main>
+</div>
+
+<script>
+/* ================= ICONS ================= */
+const ICONS = {
+  walk:'<circle cx="13" cy="4" r="2"/><path d="M9 21l2-6 3 3v4M11 15l-1-5 4-2 3 4h3M6 12l4-2"/>',
+  music:'<path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/>',
+  leaf:'<path d="M5 21c0-9 6-15 15-16-1 9-7 15-15 16z"/><path d="M5 21l8-8"/>',
+  art:'<path d="M12 3a9 9 0 1 0 0 18c1.5 0 2-1 2-2s-1-1.5-1-2.5 1-1.5 2-1.5h2a4 4 0 0 0 4-4c0-4.4-4-8-9-8z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7" r="1"/><circle cx="15" cy="7" r="1"/>',
+  heart:'<path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/>',
+  tea:'<path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M17 11h1.5a2.5 2.5 0 0 1 0 5H17M8 3v3M12 3v3"/>',
+  phone:'<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/>',
+  ball:'<circle cx="12" cy="12" r="9"/><path d="M12 7l4 3-1.5 5h-5L8 10z"/>',
+  star:'<path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.5l-5.3 2.9 1.2-6-4.5-4.1 6-.7z"/>',
+  clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  pin:'<path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>',
+  pound:'<path d="M16 6.5A4 4 0 0 0 9 9v9M6 13h7M6 18h12"/>',
+  call:'<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/>',
+  check:'<circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.5 2.5L16 9.5"/>',
+  bell:'<path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 21h4"/>',
+  map:'<path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/>',
+  home:'<path d="M4 11l8-7 8 7v9H4z"/><path d="M10 20v-5h4v5"/>',
+  free:'<path d="M20 12l-8 8-9-9V3h8z"/><circle cx="7.5" cy="7.5" r="1.5"/>',
+  steps:'<path d="M4 20h4v-5h4v-5h4V5h4"/>',
+  mic:'<rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>'
+};
+const ic = (n, extra='') => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true" ${extra}>${ICONS[n]||''}</svg>`;
+
+/* ================= ACTIVITY DATA (Hackney, London) =================
+   From Hackney Council, Age UK East London and Connect Hackney listings.
+   "Check with the organiser" = not confirmed; ring before the demo. */
+const ACTIVITIES = [
+  { id:'walkingtogether', icon:'walk', name:'Walkingtogether Wellbeing Walks', org:'Hackney Council and the Ramblers',
+    when:'Weekly, with several groups across the borough', where:'Parks across Hackney (meeting points vary)', address:'London Fields, Hackney, London',
+    cost:'Free', contact:'020 8356 4897 or walking@hackney.gov.uk',
+    tags:['walking','outdoors','gentle pace','all ages'], access:'Gentle, led walks; walking sticks welcome' },
+  { id:'united-ladies', icon:'walk', name:'United Ladies N16 Walking Group', org:'Hackney Council walking programme',
+    when:'Wednesdays, 10–11am', where:'Stamford Hill', address:'Stamford Hill, London N16',
+    cost:'Free', contact:'020 8356 4897 or walking@hackney.gov.uk',
+    tags:['walking','women only','mornings','local history'], access:'One-hour walk at an easy pace' },
+  { id:'nag-pilates', icon:'heart', name:'New Age Games: Pilates', org:'Hackney Council (free for over-50s)',
+    when:'Tuesdays, 10–11am', where:'A Hackney leisure centre (check which one)', address:'Hackney, London',
+    cost:'Free for over-50s', contact:'hackney.gov.uk/new-age-games',
+    tags:['exercise','mornings','over 50s','indoors'], access:'Specialist coaches; chair-based options in the programme' },
+  { id:'nag-walking-football', icon:'ball', name:'New Age Games: Walking Football', org:'Hackney Council (free for over-50s)',
+    when:'Check with the organiser', where:'Hackney sports venues', address:'Hackney, London',
+    cost:'Free for over-50s', contact:'hackney.gov.uk/new-age-games',
+    tags:['sport','team','over 50s'], access:'Football with no running' },
+  { id:'mlc-garden', icon:'leaf', name:'Community Garden Group', org:'Marie Lloyd Centre (Age UK East London)',
+    when:'Weekdays (check the timetable; the centre is open Mon–Fri 9:30am–4:30pm)', where:'Marie Lloyd Centre, 329 Queensbridge Road, E8 3LA', address:'329 Queensbridge Road, London E8 3LA',
+    cost:'Free', contact:'Ask at the Marie Lloyd Centre reception',
+    tags:['gardening','gentle','everyone welcome','near London Fields'], access:'Gentle on-site gardening at a step-free centre' },
+  { id:'mlc-art', icon:'art', name:'Art Club', org:'Marie Lloyd Centre (Age UK East London)',
+    when:'11am–1pm (check the day on the timetable)', where:'Marie Lloyd Centre, 329 Queensbridge Road, E8 3LA', address:'329 Queensbridge Road, London E8 3LA',
+    cost:'Free', contact:'Ask at the Marie Lloyd Centre reception',
+    tags:['art','creative','all abilities','near London Fields'], access:'Self-run group, seated' },
+  { id:'mlc-body', icon:'heart', name:'Body Conditioning', org:'Marie Lloyd Centre with Better Hackney',
+    when:'2–3pm (check the day on the timetable)', where:'Marie Lloyd Centre, 329 Queensbridge Road, E8 3LA', address:'329 Queensbridge Road, London E8 3LA',
+    cost:'Free', contact:'Ask at the Marie Lloyd Centre reception',
+    tags:['exercise','gentle','afternoons'], access:'Gentle class for older adults' },
+  { id:'social-singing', icon:'music', name:'Social Singing', org:'Core Arts, Clapton',
+    when:'Check with the organiser', where:'Core Arts, Clapton', address:'Core Arts, Homerton Grove, London E9',
+    cost:'Check with the organiser', contact:'Core Arts, Clapton',
+    tags:['singing','music','over 55s focus','social'], access:'Open to all ages, with a special focus on people 55 and over' },
+  { id:'hackney-singers', icon:'music', name:'Hackney Singers', org:'Community choir, founded 1973',
+    when:'Weekly rehearsals (check times)', where:'Hackney', address:'Hackney, London',
+    cost:'Membership fee (check)', contact:'Hackney Singers on Ticket Tailor',
+    tags:['singing','choir','no auditions','big group'], access:'No auditions; around 140 members' },
+  { id:'clapton-green-gym', icon:'leaf', name:'Clapton Green Gym', org:'Community conservation group',
+    when:'Fridays', where:'Millfields Park and the Middlesex Filter Beds', address:'Millfields Park, London E5',
+    cost:'Free', contact:'Via hackney.gov.uk/being-sociable',
+    tags:['outdoors','nature','volunteering','gardening'], access:'Outdoor practical work; choose your own pace' },
+  { id:'posh-club', icon:'star', name:'The Posh Club', org:'Duckie',
+    when:'Weekly (check dates)', where:'Hackney', address:'Hackney, London',
+    cost:'Low cost (check)', contact:'07938 985 644',
+    tags:['entertainment','dressing up','afternoon tea','over 60s'], access:'Seated performance and social club' },
+  { id:'contact-elderly', icon:'tea', name:'Contact the Elderly tea parties', org:'Contact the Elderly (charity)',
+    when:'Sunday afternoons, monthly', where:'A volunteer host’s home (you’re driven there)', address:'',
+    cost:'Free', contact:'0800 716 543',
+    tags:['tea','small group','transport provided','75+ living alone'], access:'You’re collected from your door and brought home' },
+  { id:'call-in-time', icon:'phone', name:'Call in Time telephone friendship', org:'Age UK',
+    when:'A weekly 30-minute phone call', where:'From home', address:'',
+    cost:'Free', contact:'0800 434 6105',
+    tags:['from home','phone','one-to-one','shared interests'], access:'Matched with a volunteer who shares your interests' }
+];
+
+const DORIS_SCRIPT = [
+  "Hello. My GP said I should give this a go. I'm Doris, I'm 78.",
+  "My husband Ron passed away last year. Some days I don't really speak to anyone.",
+  "I used to sing in the church choir, and I loved my garden. I've only got a little balcony now.",
+  "My hip isn't good so I can't walk far. And I get nervous going somewhere new on my own.",
+  "Mornings are best for me. I live near London Fields."
+];
+
+const GREETING = "Hello, and welcome! I'm here to help you find friendly things to do nearby.\n\nThere are no wrong answers. What would you like me to call you?";
+
+/* ================= PROMPTS ================= */
+const CHAT_SYSTEM = `You are OpenDoor, a warm, plain-spoken companion helping someone in Hackney, London find local community activities. Most users are aged 50–80. You work like an NHS social prescribing link worker having a "what matters to you" conversation.
+Rules:
+- Ask ONE short question at a time. Keep replies to 1–3 short sentences. Plain British English, warm, no jargon, no emojis, no lists.
+- Briefly reflect what they said before asking the next thing, so they feel heard.
+- Over the conversation learn: what they enjoy or used to enjoy, what a good week would look like, what gets in the way (mobility, cost, confidence, transport, caring duties), when they're free, roughly where they live.
+- Never give medical advice or diagnose. You support wellbeing only.
+- When you know enough (usually after 4–6 of their replies), say one warm sentence that you've found some ideas, and end your message with the exact token [READY].
+- SAFETY: if they mention wanting to harm themselves, end their life, or being in danger, respond with care, tell them they can call Samaritans free on 116 123 any time, or 999 in an emergency, and end your message with [ALERT].
+- Never mention the tokens otherwise.`;
+
+const MATCH_SYSTEM = `You match a person to local activities for social prescribing. Return ONLY valid JSON, no markdown, no other text.
+Shape: {"name":"their first name or empty","what_matters":["3 short phrases in their words"],"barriers":["short phrases"],"summary":"2 sentences for their link worker","matches":[{"id":"activity id","reason":"1–2 sentences spoken directly to the person, referencing something specific they said"}]}
+Pick exactly 3 activities, using only ids from the list. Respect their barriers (e.g. limited mobility → avoid long walks; nerves → smaller, welcoming groups or transport provided; preferred times). Put the best match first.`;
+
+const SESSION_SYSTEM = `You prepare someone (usually aged 50–80) for their FIRST visit to a community activity, to remove every reason not to go. Return ONLY valid JSON, no markdown.
+Shape: {"greeting":"one warm sentence to them by name","steps":[{"title":"short","detail":"1–2 sentences"}],"bring":["3 short items"],"nerves":"one sentence tackling their specific worry","opener":"a simple sentence they could say when they walk in"}
+Give exactly 4 steps covering: before leaving home, arriving, the first ten minutes, and afterwards.
+Use ONLY facts in the activity data. Do not invent staff names, bus numbers or times; where details are unknown, suggest ringing the contact number first. Plain British English.`;
+
+const CHECKIN_SYSTEM = `You follow up after someone's first community activity. Return ONLY valid JSON, no markdown.
+Shape: {"message":"2–3 warm sentences to them","next":"keep_going" | "try_another" | "link_worker","next_label":"short button text"}
+If they went and it was OK or good → keep_going. If they didn't go, or it was poor, but they seem fine → try_another. If they seem low, distressed or stuck → link_worker (a human will call them). Never give medical advice.`;
+
+/* ================= STATE ================= */
+function fresh(){ return { view:'person', screen:'welcome', history:[{role:'assistant',content:GREETING}],
+  busy:false, error:'', ready:false, alert:false, dorisStep:0, profile:null, chosen:null, session:null,
+  reminder:false, attended:null, feeling:null, note:'', checkin:null, listening:false, demo:true, status:'Not started' }; }
+let S = fresh();
+
+/* ================= API ================= */
+async function callClaude(system, messages, maxTokens=700){
+  const body = { system, messages, max_tokens:maxTokens };
+  try{ // Deployed on Vercel: serverless function keeps the key secret
+    const r = await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+    if(r.ok){ const d = await r.json(); if(d && d.content) return textOf(d); }
+  }catch(e){}
+  // Fallback for the Claude.ai preview
+  const r2 = await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({model:'claude-sonnet-4-6',max_tokens:1000,system,messages})});
+  const d2 = await r2.json();
+  if(!d2.content) throw new Error((d2.error && d2.error.message) || 'No reply');
+  return textOf(d2);
+}
+const textOf = d => d.content.map(b=>b.type==='text'?b.text:'').join('\n').trim();
+function parseJSON(t){ const c=t.replace(/```json|```/g,''); return JSON.parse(c.slice(c.indexOf('{'),c.lastIndexOf('}')+1)); }
+const apiMessages = () => [{role:'user',content:'(The person has just opened the app.)'}, ...S.history.map(m=>({role:m.role,content:m.content}))];
+const transcript = () => S.history.map(m=>(m.role==='user'?'Person: ':'OpenDoor: ')+m.content).join('\n');
+const byId = id => ACTIVITIES.find(a=>a.id===id);
+const esc = s => String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const userTurns = () => S.history.filter(m=>m.role==='user').length;
+
+
+/* ================= INSTANT DEMO PATH =================
+   When every message comes from the "Demo: fill in Doris's next reply" button,
+   the app uses these pre-written responses so the demo runs instantly.
+   Typing or speaking your own message switches straight back to the live AI. */
+const DEMO_REPLIES = [
+  "Lovely to meet you, Doris. I'm glad your GP pointed you here. What's a typical week like for you at the moment?",
+  "I'm so sorry about Ron. That's a lot of quiet days. What did you used to enjoy, before things changed?",
+  "Singing and gardening, two lovely things. Is there anything that makes getting out tricky for you?",
+  "Thank you for telling me, that makes a lot of sense. When in the week suits you best, and roughly where do you live?",
+  "That's really helpful, Doris. I've found a few friendly things near London Fields I think you'll like."
+];
+const DEMO_PROFILE = {
+  name:'Doris', what_matters:['singing again','being around plants','having someone to talk to'],
+  barriers:['bad hip, can’t walk far','nervous going somewhere new alone','mornings are best'],
+  summary:'Doris, 78, was widowed last year and often goes days without speaking to anyone. She loved choir singing and gardening; limited mobility and nerves about going alone are her main barriers.',
+  matches:[
+    {id:'mlc-garden',reason:'You said you miss your garden. This group gardens gently at a step-free centre right by London Fields, so you won’t need to walk far.'},
+    {id:'social-singing',reason:'You loved the church choir. This singing group especially welcomes people over 55, and nobody needs to audition.'},
+    {id:'contact-elderly',reason:'If going somewhere new feels daunting, these Sunday tea parties collect you from your door and bring you home.'}
+  ]
+};
+const DEMO_SESSIONS = {
+  'mlc-garden':{greeting:'Doris, you’re going to love this. Here’s everything you need for your first visit.',
+    steps:[{title:'Before you leave',detail:'Ring the Marie Lloyd Centre to check this week’s garden session time, and ask for the group leader’s name.'},
+      {title:'Arriving',detail:'The centre is step-free. Tell reception you’re here for the garden group and it’s your first time.'},
+      {title:'The first ten minutes',detail:'People usually start with a cup of tea. You can just watch at first, nobody will rush you.'},
+      {title:'Afterwards',detail:'We’ll check in the next day to see how it went.'}],
+    bring:['Gardening gloves','A warm layer','Your reading glasses'],
+    nerves:'Lots of people come on their own the first time. Saying it’s your first visit means someone will show you round.',
+    opener:'Hello, it’s my first time. I used to love my garden.'},
+  'social-singing':{greeting:'Doris, it’ll be lovely to hear you sing again. Here’s everything for your first session.',
+    steps:[{title:'Before you leave',detail:'Ring Core Arts to check this week’s Social Singing time, and let them know you’re coming for the first time.'},
+      {title:'Arriving',detail:'Tell whoever greets you it’s your first session. There’s no audition, so you don’t need to prepare anything.'},
+      {title:'The first ten minutes',detail:'Groups usually start with a gentle warm-up, so you can join in quietly while you find your voice.'},
+      {title:'Afterwards',detail:'We’ll check in the next day to see how it went.'}],
+    bring:['A bottle of water','Your reading glasses','A warm layer'],
+    nerves:'Most people arrive feeling a little rusty. A singing group is one of the easiest places to be new, because everyone sings together.',
+    opener:'Hello, it’s my first time. I used to sing in my church choir.'},
+  'contact-elderly':{greeting:'Doris, a Sunday tea party sounds like just the thing.',
+    steps:[{title:'Before you leave',detail:'Ring 0800 716 543 to join. They’ll find you a local group and arrange a volunteer driver.'},
+      {title:'Getting there',detail:'A volunteer driver collects you from your door, so there’s no journey to plan.'},
+      {title:'The first ten minutes',detail:'Tea in a volunteer’s home with a small group, so it’s quiet and easy to talk.'},
+      {title:'Afterwards',detail:'Your driver brings you home, and we’ll check in the next day.'}],
+    bring:['Something small to share, if you like','Your reading glasses','A warm coat'],
+    nerves:'It’s a small group in someone’s home, and the same people come each month, so faces soon become familiar.',
+    opener:'Hello, I’m Doris. Thank you for having me.'}
+};
+function demoCheckin(){
+  if(S.attended===false) return {message:'That’s alright, Doris. Lots of people need a couple of tries. Shall we look at something else together?',next:'try_another',next_label:'Show me other ideas'};
+  if(S.feeling<=2) return {message:'Thank you for being honest, Doris. It doesn’t always click the first time, and that’s OK.',next:'link_worker',next_label:''};
+  return {message:'That’s wonderful, Doris. Going somewhere new takes real courage, and you did it. Same time next week?',next:'keep_going',next_label:'See my next visit'};
+}
+const wait = ms => new Promise(r=>setTimeout(r,ms));
+
+/* ================= SPEED: work ahead in the background =================
+   Matching starts as soon as the person has said enough (in parallel with the chat reply),
+   and all three first-visit plans are prepared as soon as the matches arrive.
+   So "See my ideas" and "I'd like to try this" are usually instant. */
+const ahead = { matchKey:null, matchPromise:null, sessions:{} };
+function computeMatches(){
+  const list = ACTIVITIES.map(a=>({id:a.id,name:a.name,when:a.when,where:a.where,cost:a.cost,tags:a.tags}));
+  const convo = transcript();
+  return callClaude(MATCH_SYSTEM,[{role:'user',content:`Conversation:\n${convo}\n\nActivities:\n${JSON.stringify(list)}`}],700)
+    .then(t=>{ const p=parseJSON(t); p.matches=(p.matches||[]).filter(m=>byId(m.id)).slice(0,3); if(!p.matches.length) throw new Error('No matches'); return p; });
+}
+function prefetchMatches(){
+  const key = userTurns();
+  if(S.demo || key<4 || ahead.matchKey===key) return;
+  ahead.matchKey = key; ahead.sessions = {};
+  const pr = computeMatches();
+  ahead.matchPromise = pr;
+  pr.then(p=>{ if(ahead.matchPromise===pr) prefetchSessions(p); }).catch(()=>{ if(ahead.matchPromise===pr){ ahead.matchPromise=null; ahead.matchKey=null; } });
+}
+function computeSession(p,id){
+  return callClaude(SESSION_SYSTEM,[{role:'user',content:`Person: ${p.name||'the person'}\nWhat matters: ${(p.what_matters||[]).join('; ')}\nBarriers: ${(p.barriers||[]).join('; ')}\n\nActivity data:\n${JSON.stringify(byId(id))}`}],800).then(parseJSON);
+}
+function prefetchSessions(p){
+  p.matches.forEach(m=>{ if(!ahead.sessions[m.id]){ const pr=computeSession(p,m.id); pr.catch(()=>{ if(ahead.sessions[m.id]===pr) delete ahead.sessions[m.id]; }); ahead.sessions[m.id]=pr; } });
+}
+
+/* ================= ACTIONS ================= */
+async function send(text, scripted=false){
+  text=(text||'').trim(); if(!text||S.busy) return;
+  if(!scripted) S.demo=false;
+  S.history.push({role:'user',content:text}); S.busy=true; S.error=''; S.status='Chatting'; render();
+  if(S.demo){
+    await wait(450);
+    const i=userTurns()-1;
+    S.history.push({role:'assistant',content:DEMO_REPLIES[i]||DEMO_REPLIES[DEMO_REPLIES.length-1]});
+    if(i>=DEMO_REPLIES.length-1) S.ready=true;
+    S.busy=false; render(); return;
+  }
+  prefetchMatches();   // runs alongside the chat reply
+  try{
+    let reply = await callClaude(CHAT_SYSTEM, apiMessages(), 300);
+    if(reply.includes('[ALERT]')){ S.alert=true; S.status='Needs a call'; ahead.matchPromise=null; }
+    if(reply.includes('[READY]')) S.ready=true;
+    S.history.push({role:'assistant',content:reply.replace(/\[READY\]|\[ALERT\]/g,'').trim()});
+  }catch(e){ S.error='We couldn’t reach the assistant. Check the internet connection, then send your message again.'; }
+  S.busy=false; render();
+}
+async function findMatches(){
+  if(S.demo){ S.screen='matching'; render(); await wait(350); S.profile=JSON.parse(JSON.stringify(DEMO_PROFILE)); S.status='Matched'; S.screen='matches'; render(); return; }
+  S.screen='matching'; S.error=''; render();
+  try{
+    if(!(ahead.matchPromise && ahead.matchKey===userTurns())){ ahead.matchKey=null; prefetchMatches(); }
+    if(!ahead.matchPromise){ ahead.matchKey=userTurns(); ahead.matchPromise=computeMatches(); ahead.matchPromise.then(prefetchSessions).catch(()=>{}); }
+    const p = await ahead.matchPromise;
+    S.profile=p; S.status='Matched'; S.screen='matches';
+    prefetchSessions(p);
+  }catch(e){ ahead.matchPromise=null; ahead.matchKey=null; S.error='Finding ideas didn’t work that time. Press “See my ideas” to try again.'; S.screen='chat'; }
+  render();
+}
+async function choose(id){
+  if(S.demo && DEMO_SESSIONS[id]){ S.chosen=id; S.screen='preparing'; render(); await wait(300); S.session=DEMO_SESSIONS[id]; S.status='First visit planned'; S.screen='session'; render(); return; }
+  S.chosen=id; S.screen='preparing'; S.error=''; render();
+  try{
+    const pr = ahead.sessions[id] || computeSession(S.profile,id);
+    S.session = await pr;
+    S.status='First visit planned'; S.screen='session';
+  }catch(e){ delete ahead.sessions[id]; S.error='Getting your visit ready didn’t work. Choose the activity again.'; S.screen='matches'; }
+  render();
+}
+async function submitCheckin(){
+  if(S.attended===null||(S.attended&&S.feeling===null)) return;
+  if(S.demo){ S.busy=true; render(); await wait(300); S.checkin=demoCheckin(); S.status=S.checkin.next==='link_worker'?'Needs a call':S.attended?'Attended':'Didn’t go, trying another'; S.busy=false; render(); return; }
+  S.busy=true; S.error=''; render();
+  try{
+    const a=byId(S.chosen);
+    S.checkin=parseJSON(await callClaude(CHECKIN_SYSTEM,[{role:'user',content:`Name: ${S.profile.name}\nActivity: ${a.name}\nWent: ${S.attended?'yes':'no'}\nHow it felt (1–5): ${S.feeling??'n/a'}\nTheir note: ${S.note||'none'}`}]));
+    S.status = S.checkin.next==='link_worker'?'Needs a call':S.attended?'Attended':'Didn’t go, trying another';
+  }catch(e){ S.error='Your answers weren’t saved. Press Send again.'; }
+  S.busy=false; render();
+}
+
+/* ================= SCREENS ================= */
+const STEPS=['Chat','Your ideas','First visit','How it went'];
+function progress(n){
+  return `<ol class="progress" aria-label="Step ${n+1} of 4">${STEPS.map((s,i)=>`<li class="${i<n?'done':i===n?'now':''}" ${i===n?'aria-current="step"':''}>${s}</li>`).join('')}</ol>`;
+}
+function welcome(){
+  const pick=['mlc-garden','mlc-art','contact-elderly'].map(byId);
+  return `<section class="intro">
+      <h1>A little company can make a big difference.</h1>
+      <p>Tell us what you enjoy. We’ll find friendly groups near you, and help you get there the first time.</p>
+      <svg class="scene" viewBox="0 0 620 200" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+        <circle cx="470" cy="120" r="70" fill="#F4A261" opacity=".55"/>
+        <path d="M0 130 Q160 90 330 125 T620 115 V200 H0z" fill="#B9D3C6"/>
+        <path d="M0 160 Q200 125 400 155 T620 150 V200 H0z" fill="#8FB8A6"/>
+        <circle cx="250" cy="88" r="15" fill="#1F4E49"/><path d="M226 160 V120 a24 24 0 0 1 48 0 V160z" fill="#1F4E49"/>
+        <circle cx="300" cy="94" r="13" fill="#3E8E7E"/><path d="M279 160 V124 a21 21 0 0 1 42 0 V160z" fill="#3E8E7E"/>
+        <path d="M268 132 Q275 140 284 132" fill="none" stroke="#DCE9E2" stroke-width="3" stroke-linecap="round"/>
+      </svg>
+    </section>
+    <div class="cta"><button class="btn btn-blue" data-act="start">Tell us what you like</button></div>
+    <div class="promises">
+      <div>${ic('free')}Free to use</div>
+      <div>${ic('mic')}Type or speak</div>
+      <div>${ic('heart')}A real person can always help</div>
+    </div>
+    <div class="preview">
+      <h3>Happening in Hackney</h3>
+      ${pick.map(a=>`<div class="prow"><span class="badge">${ic(a.icon)}</span><div><b>${esc(a.name)}</b><span class="muted">${esc(a.cost)}, ${esc(a.where)}</span></div></div>`).join('')}
+    </div>`;
+}
+function chat(){
+  const msgs=S.history.map(m=>m.role==='user'
+    ?`<div class="msg me"><div class="bubble">${esc(m.content)}</div></div>`
+    :`<div class="msg ai"><span class="avatar" aria-hidden="true"></span><div class="bubble">${esc(m.content)}</div></div>`).join('');
+  const showIdeas=(S.ready||userTurns()>=4)&&!S.alert&&!S.busy;
+  const next=DORIS_SCRIPT[S.dorisStep];
+  return `${progress(0)}
+  <section class="chat" aria-live="polite">${msgs}
+    ${S.busy?'<p class="typing">Writing a reply…</p>':''}
+    ${S.alert?'<div class="alert">You’re not on your own. Call Samaritans free on 116 123, any time. In an emergency, call 999. Your link worker has been told and will be in touch.</div>':''}
+    ${S.error?`<p class="err">${esc(S.error)}</p>`:''}
+  </section>
+  <div class="composer">
+    ${showIdeas?'<button class="btn btn-sun btn-wide" data-act="match">See my ideas</button>':''}
+    ${next&&!S.busy?'<button class="btn btn-quiet" data-act="doris">Demo: fill in Doris’s next reply</button>':''}
+    <form id="f"><label for="msg" style="position:absolute;left:-9999px">Your message</label>
+      <textarea id="msg" placeholder="Type here, or press the microphone" ${S.busy?'disabled':''}></textarea>
+      ${SR?`<button type="button" class="btn btn-line icon-btn ${S.listening?'listening':''}" data-act="mic" aria-label="${S.listening?'Stop listening':'Speak your answer'}">${ic('mic')}</button>`:''}
+      <button class="btn btn-blue" ${S.busy?'disabled':''}>Send</button></form>
+  </div>`;
+}
+const loading = (t,step) => `${progress(step)}<section class="loading"><span class="sun" aria-hidden="true"><span></span><span></span><span></span></span><h2>${t}</h2><p class="muted">This takes a few seconds.</p></section>`;
+function matches(){
+  const p=S.profile;
+  const cards=p.matches.map((m,i)=>{const a=byId(m.id); return `<article class="match t${i}"><div class="band" aria-hidden="true"></div>
+      ${i===0?'<span class="best">Best match</span>':''}
+      <div class="top"><span class="badge">${ic(a.icon)}</span><h3>${esc(a.name)}</h3></div>
+      <p>${esc(m.reason)}</p>
+      <div class="facts">
+        <div>${ic('clock')}<span>${esc(a.when)}</span></div>
+        <div>${ic('pin')}<span>${esc(a.where)}</span></div>
+        <div>${ic('pound')}<span>${esc(a.cost)}</span></div>
+      </div>
+      <button class="btn btn-blue btn-wide" data-act="choose" data-id="${a.id}">I’d like to try this</button>
+    </article>`}).join('');
+  return `${progress(1)}<section class="stack">
+    <h1>${p.name?esc(p.name)+', here are':'Here are'} three ideas for you</h1>
+    <div class="summary"><h3>What matters to you</h3><div class="chips">${(p.what_matters||[]).map(w=>`<span class="chip">${esc(w)}</span>`).join('')}</div></div>
+    ${S.error?`<p class="err">${esc(S.error)}</p>`:''}
+    ${cards}
+  </section>`;
+}
+function session(){
+  const a=byId(S.chosen), s=S.session;
+  const route=a.address?`<a class="btn btn-blue" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(a.address)}&travelmode=transit">${ic('map')}Show me the way</a>`:'';
+  return `${progress(2)}<section class="stack">
+    <p class="say">${esc(s.greeting)}</p>
+    <div class="ticket" role="group" aria-label="Your first visit">
+      <span class="label">Your first visit</span>
+      <h2>${esc(a.name)}</h2>
+      <span class="when">${esc(a.when)}</span>
+      <div class="tear" aria-hidden="true"></div>
+      <div class="facts">
+        <div>${ic('pin')}<span>${esc(a.where)}</span></div>
+        <div>${ic('pound')}<span>${esc(a.cost)}</span></div>
+        <div>${ic('call')}<span>${esc(a.contact)}</span></div>
+      </div>
+    </div>
+    <div class="row">${route}
+      <button class="btn ${S.reminder?'btn-line':'btn-coral'}" data-act="remind">${ic(S.reminder?'check':'bell')}${S.reminder?'Reminder set':'Remind me the night before'}</button></div>
+    ${S.reminder?`<p class="toast">${ic('check')}We’ll send you a reminder the evening before.</p>`:''}
+    <div class="card"><h2>What will happen</h2><ol class="steps">${s.steps.map(x=>`<li><div><b>${esc(x.title)}</b><p class="muted">${esc(x.detail)}</p></div></li>`).join('')}</ol></div>
+    <div class="card lilac"><h2>Feeling nervous?</h2><p>${esc(s.nerves)}</p><p class="muted">When you arrive, you could say:</p><p class="say quote">“${esc(s.opener)}”</p></div>
+    <div class="card leaf"><h2>Things to bring</h2><div class="chips">${s.bring.map(b=>`<span class="chip">${esc(b)}</span>`).join('')}</div></div>
+    <button class="btn btn-quiet" data-act="tocheckin">Demo: skip to after the visit</button>
+  </section>`;
+}
+function face(v){
+  const y={1:12,2:14,3:16,4:18,5:20}[v];
+  return `<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="var(--sun)"/><circle cx="8.5" cy="10" r="1.3" fill="var(--sun-ink)"/><circle cx="15.5" cy="10" r="1.3" fill="var(--sun-ink)"/><path d="M8 16 Q12 ${y} 16 16" fill="none" stroke="var(--sun-ink)" stroke-width="1.6" stroke-linecap="round"/></svg>`;
+}
+function checkin(){
+  const a=byId(S.chosen);
+  if(S.checkin){
+    const c=S.checkin;
+    const act = c.next==='keep_going'?`<button class="btn btn-blue btn-wide" data-act="tosession">${esc(c.next_label)}</button>`
+      : c.next==='try_another'?`<button class="btn btn-blue btn-wide" data-act="tomatches">${esc(c.next_label)}</button>`
+      : `<p class="alert">Your link worker will give you a call within two working days.</p>`;
+    return `${progress(3)}<section class="stack"><h1>Thank you for telling us</h1><p class="say">${esc(c.message)}</p>${act}
+      <button class="btn btn-line btn-wide" data-act="worker">See the link worker view</button></section>`;
+  }
+  const labels=['Awful','Not great','OK','Good','Lovely'];
+  return `${progress(3)}<section class="stack">
+    <h1>How did it go?</h1>
+    <p class="muted">${esc(a.name)}</p>
+    <div class="row">
+      <button class="btn ${S.attended===true?'btn-blue':'btn-line'}" data-act="went" data-v="1" aria-pressed="${S.attended===true}">I went</button>
+      <button class="btn ${S.attended===false?'btn-blue':'btn-line'}" data-act="went" data-v="0" aria-pressed="${S.attended===false}">I didn’t make it</button>
+    </div>
+    ${S.attended?`<h3>How did it feel?</h3><div class="faces">${labels.map((l,i)=>`<button data-act="feel" data-v="${i+1}" aria-pressed="${S.feeling===i+1}">${face(i+1)}${l}</button>`).join('')}</div>`:''}
+    <label for="note">Anything you’d like to add? (you can skip this)</label>
+    <textarea id="note" class="note" rows="3">${esc(S.note)}</textarea>
+    ${S.error?`<p class="err">${esc(S.error)}</p>`:''}
+    <button class="btn btn-blue btn-wide" data-act="submitcheck" ${S.busy||S.attended===null||(S.attended&&S.feeling===null)?'disabled':''}>${S.busy?'Sending…':'Send'}</button>
+  </section>`;
+}
+function dashboard(){
+  const pill=st=>`<span class="pill ${/Needs/.test(st)?'warn':/Attended|Matched|planned|Reminder/.test(st)?'ok':'wait'}">${esc(st)}</span>`;
+  const live={name:(S.profile&&S.profile.name)||'Doris',age:'78',need:S.profile?(S.profile.what_matters||[]).slice(0,2).join(', '):'In conversation',act:S.chosen?byId(S.chosen).name:'Not chosen yet',status:S.status};
+  const rows=[live,
+    {name:'Patrick O.',age:'71',need:'Lost his routine after retiring',act:'New Age Games: Walking Football',status:'Attended 3 times'},
+    {name:'Amina K.',age:'58',need:'Recently moved, knows nobody',act:'Clapton Green Gym',status:'Attended'},
+    {name:'Gerald T.',age:'82',need:'Housebound, misses a chat',act:'Call in Time telephone friendship',status:'Matched'},
+    {name:'Joyce B.',age:'69',need:'Low mood since moving',act:'Art Club',status:'Needs a call: stopped going'}];
+  const went=rows.filter(r=>/Attended/.test(r.status)).length, calls=rows.filter(r=>/Needs/.test(r.status)).length;
+  return `<section class="stack">
+    <h1>Your caseload</h1>
+    <p class="muted">OpenDoor does the matching and reminders. You see who needs a person.</p>
+    <div class="stats">
+      <div class="stat a"><b>${rows.length}</b>people</div>
+      <div class="stat b"><b>${went}</b>went to a session</div>
+      <div class="stat c"><b>${calls}</b>need a call</div>
+    </div>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Person</th><th>What matters</th><th>Activity</th><th>Status</th></tr></thead>
+      <tbody>${rows.map((r,i)=>`<tr class="${i===0?'live':''}"><td><b>${esc(r.name)}</b><br><span class="muted">${esc(r.age)}</span></td><td>${esc(r.need)}</td><td>${esc(r.act)}</td><td>${pill(r.status)}</td></tr>`).join('')}</tbody>
+    </table></div>
+    ${S.profile?`<div class="card"><h2>${esc(live.name)}’s summary</h2><p>${esc(S.profile.summary)}</p>${(S.profile.barriers||[]).length?`<p class="muted">Things in the way: ${S.profile.barriers.map(esc).join(', ')}</p>`:''}</div>`:''}
+    <button class="btn btn-line btn-wide" data-act="reset">Start the demo again</button>
+  </section>`;
+}
+
+/* ================= VOICE INPUT ================= */
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+let rec=null;
+function toggleMic(){
+  if(!SR) return;
+  if(S.listening && rec){ rec.stop(); return; }
+  rec=new SR(); rec.lang='en-GB'; rec.interimResults=true; rec.continuous=false;
+  const box=document.getElementById('msg'); const before=box.value;
+  rec.onresult=e=>{ let t=''; for(const r of e.results) t+=r[0].transcript; box.value=(before?before+' ':'')+t; };
+  rec.onend=()=>{ S.listening=false; const v=box.value; render(); const b2=document.getElementById('msg'); if(b2) b2.value=v; };
+  rec.onerror=()=>{ S.listening=false; };
+  S.listening=true; rec.start();
+  const btn=document.querySelector('[data-act="mic"]'); if(btn){ btn.classList.add('listening'); btn.setAttribute('aria-label','Stop listening'); }
+}
+
+/* ================= RENDER ================= */
+function render(){
+  document.getElementById('tab-person').setAttribute('aria-pressed',S.view==='person');
+  document.getElementById('tab-worker').setAttribute('aria-pressed',S.view==='worker');
+  const v=document.getElementById('view');
+  if(S.view==='worker'){ v.innerHTML=dashboard(); window.scrollTo(0,0); return; }
+  const screens={welcome,chat,matches,session,checkin,
+    matching:()=>loading('Finding friendly groups near you…',1), preparing:()=>loading('Getting your first visit ready…',2)};
+  v.innerHTML=(screens[S.screen]||welcome)();
+  if(S.screen==='chat'){
+    const f=document.getElementById('f'), m=document.getElementById('msg');
+    f.onsubmit=e=>{e.preventDefault(); const t=m.value; m.value=''; send(t);};
+    m.onkeydown=e=>{ if(e.key==='Enter'&&!e.shiftKey){e.preventDefault(); f.requestSubmit();} };
+    if(!S.busy) m.focus();
+    window.scrollTo(0,document.body.scrollHeight);
+  } else window.scrollTo(0,0);
+  const n=document.getElementById('note'); if(n) n.oninput=()=>{S.note=n.value;};
+}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-act]'); if(!b) return;
+  const act=b.dataset.act;
+  if(act==='start'){S.screen='chat';render();}
+  else if(act==='doris'){const t=DORIS_SCRIPT[S.dorisStep]; if(t){S.dorisStep++; send(t,true);}}
+  else if(act==='match') findMatches();
+  else if(act==='mic') toggleMic();
+  else if(act==='choose') choose(b.dataset.id);
+  else if(act==='remind'){S.reminder=!S.reminder; if(S.reminder) S.status='Reminder set'; render();}
+  else if(act==='tocheckin'){S.screen='checkin';render();}
+  else if(act==='went'){S.attended=b.dataset.v==='1'; if(!S.attended) S.feeling=null; render();}
+  else if(act==='feel'){S.feeling=Number(b.dataset.v); render();}
+  else if(act==='submitcheck') submitCheckin();
+  else if(act==='tosession'){Object.assign(S,{checkin:null,attended:null,feeling:null,note:'',screen:'session'});render();}
+  else if(act==='tomatches'){Object.assign(S,{checkin:null,attended:null,feeling:null,note:'',screen:'matches'});render();}
+  else if(act==='worker'){S.view='worker';render();}
+  else if(act==='reset'){S=fresh(); ahead.matchKey=null; ahead.matchPromise=null; ahead.sessions={}; render();}
+});
+document.getElementById('tab-person').onclick=()=>{S.view='person';render();};
+document.getElementById('tab-worker').onclick=()=>{S.view='worker';render();};
+render();
+</script>
+</body>
+</html>
